@@ -15,7 +15,7 @@ DOM-based XSS adalah kerentanan di sisi klien (*client-side*) yang terjadi ketik
 | **Tingkat Keparahan** | **Medium** |
 | **Aplikasi Target** | OWASP Juice Shop (`http://192.168.1.20:3000`) |
 | **Rute & Parameter** | Rute sisi klien `/#/search?q=` (parameter query `q`) |
-| **Payload Bukti Konsep (PoC)** | `<iframe src="javascript:alert(`xss`)">` *(bungkus dengan backtick agar tampil utuh di Markdown)* |
+| **Payload Bukti Konsep (PoC)** | `` `<iframe src="javascript:alert(`xss`)">` `` |
 | **Perilaku yang Diamati** | Pengiriman *payload* melalui parameter `q` pada rute pencarian sisi klien diproses langsung di dalam DOM peramban dan memicu eksekusi JavaScript berupa kotak dialog *pop-up* `alert` bertuliskan `xss`. |
 
 ---
@@ -47,20 +47,18 @@ DOM-based XSS adalah kerentanan di sisi klien (*client-side*) yang terjadi ketik
 * **Risiko Paparan Sesi & Penyimpanan Lokal:** Skrip berbahaya yang berjalan di dalam asal (*origin*) aplikasi berpotensi membaca data sisi klien yang tidak terproteksi (seperti `localStorage`, `sessionStorage`, atau token autentikasi yang dapat diakses oleh JavaScript) maupun melakukan aksi tidak sah atas nama pengguna.
 * **Phishing & Manipulasi Antarmuka (DOM Defacement):** Penyerang dapat memodifikasi elemen halaman secara dinamis atau menyuntikkan formulir login palsu di dalam halaman resmi untuk mencuri kredensial korban.
 
-
+---
 
 ## Log Bukti Visual
 
-*(Sesuaikan path folder jika tangkapan layar disimpan di dalam subdirektori seperti `screenshots/`)*
-
-* [`Screenshot_2026-12-04_08_48_39_2.png`](Screenshot_2026-12-04_08_48_39_2.png) — Tampilan pencarian awal pada OWASP Juice Shop (`http://192.168.1.20:3000/#/search?q=xss`) di peramban Firefox.
-* [`Screenshot_2026-12-04_08_48_46_2.png`](Screenshot_2026-12-04_08_48_46_2.png) — Tab *Logger* pada Burp Suite Professional yang mencatat permintaan dan respons `HTTP 200` terhadap `192.168.1.20` beserta *header* `Access-Control-Allow-Origin` dan `X-Recruiting`.
-* [`Screenshot_2026-12-04_08_48_55_2.png`](Screenshot_2026-12-04_08_48_55_2.png) — Tab *Repeater* pada Burp Suite Professional yang menampilkan permintaan dan respons `HTTP 200` dengan dokumen HTML dasar OWASP Juice Shop.
-* [`Screenshot_2026-12-04_08_49_02_2.png`](Screenshot_2026-12-04_08_49_02_2.png) — Konfigurasi posisi *payload* pada tab *Intruder* Burp Suite Professional dengan target `http://192.168.1.20:3000`.
-* [`Screenshot_2026-12-04_08_49_21_2.png`](Screenshot_2026-12-04_08_49_21_2.png) — Tab *Payloads* pada *Intruder* Burp Suite Professional yang dikonfigurasi dengan daftar `13` *payload* XSS.
-* [`Screenshot_2026-12-04_08_49_27_2.png`](Screenshot_2026-12-04_08_49_27_2.png) — Hasil eksekusi serangan *Intruder* yang menampilkan seluruh *payload* mendapatkan respons `HTTP 200`.
-* [`Screenshot_2026-12-04_08_49_35_2.png`](Screenshot_2026-12-04_08_49_35_2.png) — Dialog *Show response in browser* pada hasil *Intruder* untuk pengujian *payload* XSS (`<iframe src="javascript:alert(`xss`)">`).
-* [`Screenshot_2026-12-04_08_49_48_2.png`](Screenshot_2026-12-04_08_49_48_2.png) — Tampilan peramban Firefox yang merender *payload* XSS pada `http://192.168.1.20:3000/#/search?q=` dan memicu kemunculan dialog *pop-up* `alert` bertuliskan `xss`.
+* [`Screenshot_2026-12-04_08_48_39.png`](Screenshot_2026-12-04_08_48_39.png) — Tampilan pencarian awal pada OWASP Juice Shop (`http://192.168.1.20:3000/#/search?q=xss`) di peramban Firefox.
+* [`Screenshot_2026-12-04_08_48_46.png`](Screenshot_2026-12-04_08_48_46.png) — Tab *Logger* pada Burp Suite Professional yang mencatat permintaan dan respons `HTTP 200` terhadap `192.168.1.20` beserta *header* `Access-Control-Allow-Origin` dan `X-Recruiting`.
+* [`Screenshot_2026-12-04_08_48_55.png`](Screenshot_2026-12-04_08_48_55.png) — Tab *Repeater* pada Burp Suite Professional yang menampilkan permintaan dan respons `HTTP 200` dengan dokumen HTML dasar OWASP Juice Shop.
+* [`Screenshot_2026-12-04_08_49_02.png`](Screenshot_2026-12-04_08_49_02.png) — Konfigurasi posisi *payload* pada tab *Intruder* Burp Suite Professional dengan target `http://192.168.1.20:3000`.
+* [`Screenshot_2026-12-04_08_49_21.png`](Screenshot_2026-12-04_08_49_21.png) — Tab *Payloads* pada *Intruder* Burp Suite Professional yang dikonfigurasi dengan daftar `13` *payload* XSS.
+* [`Screenshot_2026-12-04_08_49_27.png`](Screenshot_2026-12-04_08_49_27.png) — Hasil eksekusi serangan *Intruder* yang menampilkan seluruh *payload* mendapatkan respons `HTTP 200`.
+* [`Screenshot_2026-12-04_08_49_35.png`](Screenshot_2026-12-04_08_49_35.png) — Dialog *Show response in browser* pada hasil *Intruder* untuk pengujian *payload* XSS (`` `<iframe src="javascript:alert(`xss`)">` ``).
+* [`Screenshot_2026-12-04_08_49_48.png`](Screenshot_2026-12-04_08_49_48.png) — Tampilan peramban Firefox yang merender *payload* XSS pada `http://192.168.1.20:3000/#/search?q=` dan memicu kemunculan dialog *pop-up* `alert` bertuliskan `xss`.
 
 ---
 
